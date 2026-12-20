@@ -1,6 +1,6 @@
 # k-geo-osm
 
-K1818 · 开放地图数据 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1818 · 开放地图数据 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 OpenStreetMap (OSM) 节点与道路拓扑解码器，校验节点正整数 ID、WGS84 坐标有效性以及 Way 节点引用完整性（拒绝悬空引用）。
 
@@ -11,7 +11,7 @@ OpenStreetMap (OSM) 节点与道路拓扑解码器，校验节点正整数 ID、
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import geo_osm;`：
 
 ```sh
-k add kense-labs/k-geo-osm --version "^0.1.0"
+k add kense-labs/k-geo-osm --version "^0.1.1"
 k lock
 k audit
 ```
