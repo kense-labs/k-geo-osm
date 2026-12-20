@@ -2,7 +2,7 @@
   "scope": "OpenStreetMap (OSM) 节点与道路拓扑解码器，校验节点正整数 ID、WGS84 坐标有效性以及 Way 节点引用完整性（拒绝悬空引用）。",
   "domain": "合法节点/道路、悬空节点引用、重复/非法 ID 与越界坐标共 24 组 OSM 解码验证。",
   "mutant": [
-    "        if !core::has_node(node_ids, node_count, way_refs[i]) {",
+    "        if !geo_osm_core::has_node(node_ids, node_count, way_refs[i]) {",
     "        if way_refs[i] < 0 {"
   ]
 }

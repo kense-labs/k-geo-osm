@@ -1,4 +1,4 @@
-namespace core;
+namespace geo_osm_core;
 
 import std;
 

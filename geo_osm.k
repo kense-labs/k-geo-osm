@@ -1,7 +1,7 @@
 namespace geo_osm;
 
 import std;
-import .internal.core;
+import .internal.geo_osm_core;
 
 struct OsmMapSummary {
     ok:         bool = false,
@@ -26,7 +26,7 @@ fn decode_map(node_ids: const i64[:], lats_e4: const i64[:], lons_e4: const i64[
         if node_ids[i] <= 0 {
             return OsmMapSummary { ok: false, rc: 1, .. };
         }
-        if !core::valid_coord(lats_e4[i], lons_e4[i]) {
+        if !geo_osm_core::valid_coord(lats_e4[i], lons_e4[i]) {
             return OsmMapSummary { ok: false, rc: 2, .. };
         }
     }
@@ -34,7 +34,7 @@ fn decode_map(node_ids: const i64[:], lats_e4: const i64[:], lons_e4: const i64[
         return OsmMapSummary { ok: false, rc: 3, .. };
     }
     for i in 0..ref_count {
-        if !core::has_node(node_ids, node_count, way_refs[i]) {
+        if !geo_osm_core::has_node(node_ids, node_count, way_refs[i]) {
             return OsmMapSummary { ok: false, rc: 3, .. };
         }
     }
