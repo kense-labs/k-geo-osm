@@ -16,5 +16,16 @@ fn main() {
 
     let r0 = geo_osm::decode_map(ids[..], lats[..], lons[..], 2, refs[..], 1);
     assert(r0.ok && r0.node_count == 2 && r0.ref_count == 1);
+
+    let b4 = geo_osm::decode_map(ids[..], lats[..], lons[..], 0, refs[..], 0);
+    assert(!b4.ok && b4.rc == 4);
+    let bad_ids: const i64[3] = [0, 102, 103];
+    let b1 = geo_osm::decode_map(bad_ids[..], lats[..], lons[..], 3, refs[..], 2);
+    assert(!b1.ok && b1.rc == 1);
+    let b3_cnt = geo_osm::decode_map(ids[..], lats[..], lons[..], 3, refs[..], -1);
+    assert(!b3_cnt.ok && b3_cnt.rc == 3);
+    assert(geo_osm::osm_diagnostic(0) == "ok");
+    assert(geo_osm::osm_diagnostic(1) == "invalid_node_id");
+    assert(geo_osm::osm_diagnostic(4) == "empty_osm_dataset");
     print("E2E OK");
 }
