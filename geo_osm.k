@@ -10,7 +10,7 @@ struct OsmMapSummary {
     ref_count:  i64  = 0,
 }
 
-fn osm_diagnostic(rc: i64) -> const u8[:] {
+inline fn osm_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_node_id"; }
     if rc == 2 { return "node_coordinate_out_of_range"; }
@@ -18,7 +18,7 @@ fn osm_diagnostic(rc: i64) -> const u8[:] {
     return "empty_osm_dataset";
 }
 
-fn decode_map(node_ids: const i64[:], lats_e4: const i64[:], lons_e4: const i64[:], node_count: i64, way_refs: const i64[:], ref_count: i64) -> OsmMapSummary {
+inline fn decode_map(node_ids: const i64[:], lats_e4: const i64[:], lons_e4: const i64[:], node_count: i64, way_refs: const i64[:], ref_count: i64) -> OsmMapSummary {
     if node_count <= 0 || node_count > node_ids.len || node_count > lats_e4.len || node_count > lons_e4.len {
         return OsmMapSummary { ok: false, rc: 4, .. };
     }
